@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу | Sara и Tony</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: #fef9f6;
+            color: #5a4c3e;
+            line-height: 1.6;
+        }
+
+        .hero {
+            height: 100vh;
+            background: 
+                linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.3)),
+                url('wedding-photo.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .date {
+            font-size: 2rem;
+            letter-spacing: 3px;
+            margin-top: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #d4a76a;
+            font-weight: 400;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            flex: 1;
+            min-width: 200px;
+            margin: 1rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .timeline-time {
+            font-size: 1.2rem;
+            color: #d4a76a;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .rsvp-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .vk-button {
+            display: inline-block;
+            background: #4c75a3;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #4c75a3;
+            margin: 0.5rem;
+        }
+        
+        .vk-button:hover {
+            background: white;
+            color: #4c75a3;
+            transform: translateY(-2px);
+        }
+
+        /* Стили для доната */
+        .donate-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .amount-selector {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .amount-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #d4a76a;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .amount-btn:hover {
+            background: #fffaf0;
+        }
+
+        .amount-btn.active {
+            background: #d4a76a;
+            color: white;
+        }
+
+        .bank-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .bank-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 180px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .bank-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .bank-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .bank-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .bank-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Цвета банков */
+        .sber { border-color: #21a038; }
+        .sber:hover { background: #f0f9f0; border-color: #21a038; }
+        
+        .tinkoff { border-color: #ffdd2d; }
+        .tinkoff:hover { background: #fffdf0; border-color: #ffdd2d; }
+
+        .manual-transfer {
+            background: #fffaf0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .timeline {
+                flex-direction: column;
+            }
+
+            .bank-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .amount-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .amount-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sara & Tony</h1>
+            <p>Приглашаем вас разделить с нами радость нашего дня</p>
+            <div class="date">7 ИЮЛЯ 2024</div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section">
+            <h2 class="section-title">Детали праздника</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">15:00</div>
+                    <h3>Церемония</h3>
+                    <p>ЗАГС Центральный</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">17:00</div>
+                    <h3>Фуршет</h3>
+                    <p>Ресторан "BigCute"</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">19:00</div>
+                    <h3>Банкет</h3>
+                    <p>Ресторан "BigCute"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Подтвердите присутствие</h2>
+            <div class="rsvp-form">
+                <div style="text-align: center;">
+                    <p style="margin-bottom: 2rem;">Напишите нам в ВКонтакте:</p>
+                    <div>
+                        <a href="https://vk.com/sara_profile" class="vk-button">👰 Написать Sara</a>
+                        <a href="https://vk.com/tony_profile" class="vk-button">🤵 Написать Tony</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК ДОНАТА ТОЛЬКО СБЕРБАНК И ТИНЬКОФФ -->
+        <div class="section">
+            <h2 class="section-title">Подарок молодым</h2>
+            <div class="rsvp-form">
+                <div class="donate-section">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎁</div>
+                    <h3 style="color: #d4a76a; margin-bottom: 1rem;">Поддержка молодой семьи</h3>
+                    <p style="margin-bottom: 1.5rem;">Самый лучший подарок для нас - это ваша поддержка в начале нашего совместного пути</p>
+                    
+                    <!-- Выбор суммы -->
+                    <div class="amount-selector">
+                        <button class="amount-btn" onclick="selectAmount(1000)">1 000 ₽</button>
+                        <button class="amount-btn" onclick="selectAmount(3000)">3 000 ₽</button>
+                        <button class="amount-btn active" onclick="selectAmount(5000)">5 000 ₽</button>
+                        <button class="amount-btn" onclick="selectAmount(10000)">10 000 ₽</button>
+                    </div>
+
+                    <p style="color: #666; margin-bottom: 1.5rem;">Выберите способ перевода:</p>
+
+                    <!-- Банковские кнопки - ТОЛЬКО СБЕРБАНК И ТИНЬКОФФ -->
+                    <div class="bank-buttons">
+                        <!-- Сбербанк -->
+                        <a href="#" class="bank-button sber" onclick="transferToSber(event)">
+                            <div class="bank-icon">🏦</div>
+                            <div class="bank-name">Сбербанк</div>
+                            <div class="bank-description">Открыть в приложении</div>
+                        </a>
+
+                        <!-- Тинькофф -->
+                        <a href="#" class="bank-button tinkoff" onclick="transferToTinkoff(event)">
+                            <div class="bank-icon">💳</div>
+                            <div class="bank-name">Т-Банк</div>
+                            <div class="bank-description">Открыть в приложении</div>
+                        </a>
+                    </div>
+
+                    <!-- Ручной перевод -->
+                    <div class="manual-transfer">
+                        <h4 style="color: #d4a76a; margin-bottom: 1rem;">Ручной перевод</h4>
+                        <p style="margin: 0.5rem 0;"><strong>Сбербанк:</strong> <span id="sberCardNumber">2202 2012 4069 2935</span></p>
+                        <p style="margin: 0.5rem 0;"><strong>Т-Банк:</strong> <span id="tinkoffCardNumber">2200 7009 0118 4472</span></p>
+                        <p style="margin: 0.5rem 0;"><strong>Получатель:</strong> Tony S.</p>
+                        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                            <button onclick="copyCardNumber('2202201240692935')" style="background: #21a038; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">
+                                📋 Сбербанк
+                            </button>
+                            <button onclick="copyCardNumber('2200700901184472')" style="background: #ffdd2d; color: black; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">
+                                📋 Т-Банк
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Мы ждём вас!</h2>
+            <p>Этот день будет особенным, потому что на нём будем вы — самые дорогие и близкие нам люди.</p>
+            <p style="margin-top: 2rem; font-style: italic;">С любовью, Sara и Tony</p>
+        </div>
+    </section>
+
+    <script>
+        // Текущая выбранная сумма
+        let currentAmount = 5000;
+        const sberCardNumber = '2202201240692935';
+        const tinkoffCardNumber = '2200700901184472';
+
+        // Выбор суммы
+        function selectAmount(amount) {
+            currentAmount = amount;
+            
+            // Обновляем активную кнопку
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            console.log('Выбрана сумма:', amount + ' ₽');
+        }
+
+        // Перевод в Сбербанк
+        function transferToSber(event) {
+            event.preventDefault();
+            // Ссылка для открытия приложения Сбербанка
+            const sberUrl = `sberbankonline://payment?amount=${currentAmount}&account=${sberCardNumber}&comment=Подарок на свадьбу Sara и Tony`;
+            const sberWeb = 'https://online.sberbank.ru';
+            
+            openBankApp(sberUrl, sberWeb, 'Сбербанк');
+        }
+
+        // Перевод в Т-Банк (Тинькофф)
+        function transferToTinkoff(event) {
+            event.preventDefault();
+            // Правильные ссылки для Т-Банка
+            const tinkoffUrls = [
+                `tbank://transfer/card/${tinkoffCardNumber}?amount=${currentAmount}&comment=Подарок на свадьбу`,
+                `tinkoff://transfer/card/${tinkoffCardNumber}?amount=${currentAmount}`,
+                `tbank://`
+            ];
+            
+            const tinkoffWeb = 'https://www.tinkoff.ru/';
+            
+            openTinkoffApp(tinkoffUrls, tinkoffWeb, 'Т-Банк');
+        }
+
+        // Универсальная функция для открытия банковских приложений
+        function openBankApp(appUrl, webUrl, bankName) {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // Пытаемся открыть приложение
+                window.location.href = appUrl;
+                
+                // Если приложение не открылось, через 1.5 секунды открываем веб-версию
+                setTimeout(function() {
+                    if (!document.hidden) {
+                        window.location.href = webUrl;
+                    }
+                }, 1500);
+            } else {
+                // На компьютере открываем веб-версию
+                window.open(webUrl, '_blank');
+            }
+            
+            console.log(`Иницирован перевод в ${bankName} на сумму: ${currentAmount} ₽`);
+        }
+
+        // Специальная функция для Т-Банка с несколькими вариантами ссылок
+        function openTinkoffApp(appUrls, webUrl, bankName) {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                let appOpened = false;
+                let currentTry = 0;
+                
+                function tryOpenApp() {
+                    if (currentTry >= appUrls.length) {
+                        // Все ссылки перепробованы, открываем веб-версию
+                        if (!appOpened) {
+                            window.location.href = webUrl;
+                        }
+                        return;
+                    }
+                    
+                    window.location.href = appUrls[currentTry];
+                    currentTry++;
+                    
+                    // Проверяем через 1 секунду, открылось ли приложение
+                    setTimeout(() => {
+                        if (!document.hidden && !appOpened) {
+                            tryOpenApp(); // Пробуем следующую ссылку
+                        }
+                    }, 1000);
+                }
+                
+                // Начинаем пробовать ссылки
+                tryOpenApp();
+                
+            } else {
+                // На компьютере открываем веб-версию
+                window.open(webUrl, '_blank');
+            }
+            
+            console.log(`Иницирован перевод в ${bankName} на сумму: ${currentAmount} ₽`);
+        }
+
+        // Копирование номера карты
+        function copyCardNumber(cardNumber) {
+            navigator.clipboard.writeText(cardNumber).then(function() {
+                alert('Номер карты скопирован в буфер обмена!');
+            }).catch(function(err) {
+                console.error('Ошибка копирования: ', err);
+                // Fallback для старых браузеров
+                const tempInput = document.createElement('input');
+                tempInput.value = cardNumber;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                alert('Номер карты скопирован!');
+            });
+        }
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация при наведении на банковские кнопки
+        document.querySelectorAll('.bank-button').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
